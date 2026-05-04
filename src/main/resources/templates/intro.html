@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${companyProfile.companyName} + ' | Welcome'">Kiran Car Rental | Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('intro')}"></div>
+<main class="intro-stage">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="container intro-panel">
+        <div class="intro-grid animate__animated animate__fadeInUp">
+            <div class="intro-visual">
+                <div class="eyebrow"><i class="bi bi-stars"></i> Premium rental management</div>
+                <h1 class="hero-title mt-3" th:text="${companyProfile.companyName}">Kiran Car Rental</h1>
+                <p class="hero-subtitle">A polished file-backed rental workspace for booking cars, tracking live rentals, and closing trips with owner notifications.</p>
+                <svg class="car-shape" viewBox="0 0 800 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M135 194C146 169 165 151 190 151H548C566 151 582 160 592 175L620 214H679C694 214 706 226 706 241V241C706 256 694 268 679 268H625" stroke="#8be8ff" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M146 209C146 189 162 173 182 173H550C565 173 579 181 587 194L609 228H633" stroke="#1d4ed8" stroke-width="16" stroke-linecap="round"/>
+                    <circle cx="238" cy="244" r="34" fill="#dbeafe" fill-opacity="0.16" stroke="#dbeafe" stroke-width="12"/>
+                    <circle cx="540" cy="244" r="34" fill="#dbeafe" fill-opacity="0.16" stroke="#dbeafe" stroke-width="12"/>
+                    <path d="M199 173L237 124H429L457 173" stroke="#dbeafe" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M289 124H367" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M620 214H679" stroke="#dbeafe" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M112 214H168" stroke="#dbeafe" stroke-width="12" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="intro-text">
+                <div class="section-heading">Welcome</div>
+                <h2 class="h4 fw-bold">Operate your car rental business from one dashboard</h2>
+                <p class="text-secondary">Move from the intro screen to booking, active rentals, or completed rentals using the navigation above.</p>
+                <div class="intro-stat"><span class="text-secondary">Available cars</span><span class="fw-bold" th:text="${availableVehicleCount}">0</span></div>
+                <div class="intro-stat"><span class="text-secondary">Active rentals</span><span class="fw-bold" th:text="${activeRentalCount}">0</span></div>
+                <div class="intro-stat"><span class="text-secondary">Completed rentals</span><span class="fw-bold" th:text="${completedTripCount}">0</span></div>
+                <div class="mt-4 d-grid gap-2">
+                    <a class="btn btn-primary btn-lg" th:href="@{/book-car}">Start booking</a>
+                    <a class="btn btn-outline-light btn-lg" th:href="@{/active-rentals}">View active rentals</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[ {
+  "id" : "b1af684b-a427-47e6-be07-6c14569b7348",
+  "packageName" : "Standard 12 Hour Package",
+  "durationHours" : 12,
+  "includedKilometers" : 100,
+  "price" : 4200
+} ]

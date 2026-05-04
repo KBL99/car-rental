@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar navbar-expand-lg navbar-dark fixed-top border-bottom">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Kiran Car Rental</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav" aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav ms-auto gap-lg-2">
+                <li class="nav-item"><a class="nav-link" th:classappend="${activePage} == 'book' ? ' active' : ''" th:href="@{/book-car}">Book Car</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activePage} == 'active' ? ' active' : ''" th:href="@{/active-rentals}">Active Rentals</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activePage} == 'completed' ? ' active' : ''" th:href="@{/completed-rentals}">Completed Rentals</a></li>
+                    <li class="nav-item"><a class="nav-link" th:classappend="${activePage} == 'admin' ? ' active' : ''" th:href="@{/admin}">Admin Portal</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

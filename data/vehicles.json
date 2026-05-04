@@ -1,0 +1,19 @@
+[ {
+  "id" : "54b698c2-4725-4a62-9be7-7787931be339",
+  "make" : "Kia",
+  "model" : "Carens",
+  "licensePlate" : "KA 01 AB 3030",
+  "available" : true
+}, {
+  "id" : "c0f60378-0271-414c-8ca2-51a3b507d63e",
+  "make" : "Honda",
+  "model" : "City",
+  "licensePlate" : "KA 01 AB 2020",
+  "available" : true
+}, {
+  "id" : "4e01aa56-9565-4ff6-a159-e4e53ab01187",
+  "make" : "Toyota",
+  "model" : "Innova Crysta",
+  "licensePlate" : "KA 01 AB 1010",
+  "available" : false
+} ]

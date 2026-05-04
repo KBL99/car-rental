@@ -1,0 +1,55 @@
+[ {
+  "id" : "1abb4405-6b47-4e08-8152-5b628eb279cf",
+  "vehicleId" : "4e01aa56-9565-4ff6-a159-e4e53ab01187",
+  "customerId" : "b449b298-c424-4865-9684-949afd7020be",
+  "startDateTime" : "2026-05-02T08:00:00",
+  "endDateTime" : "2026-05-02T20:00:00",
+  "startOdometer" : 12450,
+  "endOdometer" : 12540,
+  "basePackagePrice" : 4000
+}, {
+  "id" : "4b18372a-2106-4232-9b64-5e8dcc2a5556",
+  "vehicleId" : "54b698c2-4725-4a62-9be7-7787931be339",
+  "customerId" : "c9148fbd-5528-4555-ad8f-5df49b16a50e",
+  "startDateTime" : "2026-05-04T12:51:00",
+  "endDateTime" : "2026-05-04T12:51:00",
+  "startOdometer" : 13456,
+  "endOdometer" : 14356,
+  "basePackagePrice" : 8000
+}, {
+  "id" : "07094345-a00e-4460-95d5-c8ea43c4dd67",
+  "vehicleId" : "4e01aa56-9565-4ff6-a159-e4e53ab01187",
+  "customerId" : "f1b266c7-a819-4354-90fc-3c35354aa2bf",
+  "startDateTime" : "2026-05-04T13:01:00",
+  "endDateTime" : "2026-05-04T13:02:00",
+  "startOdometer" : 13898,
+  "endOdometer" : 17654,
+  "basePackagePrice" : 4000
+}, {
+  "id" : "b7a0c959-395b-4a9b-bf2c-5370902aca39",
+  "vehicleId" : "54b698c2-4725-4a62-9be7-7787931be339",
+  "customerId" : "c9148fbd-5528-4555-ad8f-5df49b16a50e",
+  "startDateTime" : "2026-05-04T13:11:00",
+  "endDateTime" : "2026-05-04T13:12:00",
+  "startOdometer" : 16544,
+  "endOdometer" : 17000,
+  "basePackagePrice" : 4000
+}, {
+  "id" : "ba3e1444-a70c-4963-bb67-a5306197c076",
+  "vehicleId" : "c0f60378-0271-414c-8ca2-51a3b507d63e",
+  "customerId" : "c9148fbd-5528-4555-ad8f-5df49b16a50e",
+  "startDateTime" : "2026-05-04T12:50:00",
+  "endDateTime" : "2026-05-04T13:23:00",
+  "startOdometer" : 12345,
+  "endOdometer" : 14567,
+  "basePackagePrice" : 4000
+}, {
+  "id" : "b75ef490-ad01-481f-b384-fb932f4fc0f1",
+  "vehicleId" : "4e01aa56-9565-4ff6-a159-e4e53ab01187",
+  "customerId" : "dcc92d15-5d41-4c77-b859-cd7d3bfee5fc",
+  "startDateTime" : "2026-05-04T17:57:00",
+  "endDateTime" : "2026-05-04T22:57:00",
+  "startOdometer" : 1110,
+  "endOdometer" : null,
+  "basePackagePrice" : 4200
+} ]

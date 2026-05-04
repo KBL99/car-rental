@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiran Car Rental | Admin Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('admin')}"></div>
+<main class="page-wrap">
+    <div class="container animate__animated animate__fadeInUp">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+            <div>
+                <div class="section-heading">Admin Portal</div>
+                <h1 class="h3 fw-bold mb-1">Pricing controls</h1>
+                <p class="section-subtitle mb-0">Update the package used by the booking calculation without touching code.</p>
+            </div>
+            <form method="post" th:action="@{/admin/logout}">
+                <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success border-0 animate__animated animate__fadeIn" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger border-0 animate__animated animate__fadeIn" th:text="${errorMessage}"></div>
+
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="hero-card">
+                    <div class="section-heading">Edit pricing logic</div>
+                    <h2 class="h5 fw-bold mb-3">Billing package settings</h2>
+                    <form class="row g-3" method="post" th:action="@{/admin/pricing}" th:object="${pricingForm}">
+                        <div class="col-12">
+                            <label class="form-label">Package name</label>
+                            <input class="form-control form-control-lg" th:field="*{packageName}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Duration hours</label>
+                            <input class="form-control form-control-lg" type="number" min="1" th:field="*{durationHours}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Included km</label>
+                            <input class="form-control form-control-lg" type="number" min="1" th:field="*{includedKilometers}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Price (Rs)</label>
+                            <input class="form-control form-control-lg" type="number" min="1" step="1" th:field="*{price}" required>
+                        </div>
+                        <div class="col-12 d-grid d-md-flex gap-2 pt-2">
+                            <button class="btn btn-primary btn-lg px-4" type="submit">Save pricing</button>
+                            <a class="btn btn-outline-light btn-lg px-4" th:href="@{/book-car}">View booking page</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="metric-card h-100">
+                    <div class="section-heading">Current package</div>
+                    <div class="h4 fw-bold mb-2" th:text="${billingPackage.packageName}">Standard 12 Hour Package</div>
+                    <div class="intro-stat"><span class="text-secondary">Duration</span><span class="fw-bold" th:text="${billingPackage.durationHours} + ' hours'">12 hours</span></div>
+                    <div class="intro-stat"><span class="text-secondary">Included distance</span><span class="fw-bold" th:text="${billingPackage.includedKilometers} + ' km'">100 km</span></div>
+                    <div class="intro-stat"><span class="text-secondary">Price</span><span class="fw-bold" th:text="${'Rs ' + billingPackage.price}">Rs 4000</span></div>
+                    <div class="intro-stat"><span class="text-secondary">Pricing mode</span><span class="fw-bold">Package-based billing</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const navigationEntry = performance.getEntriesByType('navigation')[0];
+        if (navigationEntry && navigationEntry.type === 'reload') {
+            window.location.replace('/');
+        }
+    });
+</script>
+</body>
+</html>
